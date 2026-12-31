@@ -29,12 +29,12 @@ The manifest permits Android 5.1 and later. Older WebViews may fail to render mo
 ### Install with Downloader
 
 1. Install **Downloader by AFTVnews** from the Amazon Appstore on Fire TV or Google Play on Android TV or Google TV.
-2. Open **Downloader** and select **Home**. Enter **9135372** in the URL field and select **Go**.
+2. Open **Downloader** and select the URL field. Choose **Clear** if an address is already there. Enter **9135372** and select **Load** (or **Go** on older versions).
 3. Wait for the redirect to the TVSurf download page. If the download doesn't start, select **Download TVSurf.apk**.
-4. If the TV blocks installation, allow **Downloader** to install apps, then return to Downloader and open **TVSurf.apk** from **Files**.
+4. If the TV blocks installation, allow **Downloader** to install apps, then press **Back** to return to Downloader. Select **Install** on the download confirmation or open **TVSurf.apk** from **Files**.
    - **Fire OS** — Go to **Settings → My Fire TV → Developer Options → Install unknown apps → Downloader**. If Developer Options is hidden, go to **My Fire TV → About**, highlight your device name and press **OK** seven times.
    - **Android TV or Google TV** — Look under **Settings → Apps → Special app access → Install unknown apps → Downloader**. Menu names vary by model.
-5. Confirm the installer shows **TVSurf**, then select **Install** and **Open**. Turn off Downloader's install permission afterward.
+5. Confirm the installer shows **TVSurf**, then select **Install** or **Update** and choose **Open**. Turn off Downloader's install permission afterward.
 
 If the code doesn't work, enter [smwarren.github.io/TVSurf/](https://smwarren.github.io/TVSurf/) directly in Downloader. Keep the capital letters in the address.
 
