@@ -4,7 +4,7 @@
 
 An independent, remote-controlled WebView client for the sites listed at [7movies.fyi](https://7movies.fyi/). This branch builds the standalone app. For the general-purpose browser, visit [TVSurf on main](https://github.com/SMWARREN/TVSurf/tree/main).
 
-**[Download 7Movies.apk](https://github.com/SMWARREN/TVSurf/releases/download/7movies-v1.5/7Movies.apk)** · [Release and checksum](https://github.com/SMWARREN/TVSurf/releases/tag/7movies-v1.5)
+**[Download 7Movies.apk](https://github.com/SMWARREN/TVSurf/releases/download/7movies-v1.5.1/7Movies.apk)** · [Release and checksum](https://github.com/SMWARREN/TVSurf/releases/tag/7movies-v1.5.1)
 
 ![Site chooser with domain names, website icons and the remember option](docs/chooser.png)
 

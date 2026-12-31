@@ -132,9 +132,8 @@ public class MainActivity extends Activity {
     private void refreshSites(boolean startup) {
         final int request = ++generation;
         Dialog loading = new Dialog(this, android.R.style.Theme_Material_Dialog_NoActionBar);
-        loading.setContentView(new ProgressBar(this));
         loading.setOnCancelListener(d -> { generation++; if(startup) finish(); });
-        loading.show();
+        PageCover.showLoading(loading);
         new Thread(() -> {
             java.util.List<String> found = null;
             try { found = Directory.fetch(); }
@@ -226,7 +225,7 @@ public class MainActivity extends Activity {
         dialog.setOnCancelListener(d->{if(startup) finish();});
         dialog.show();
         dialog.getWindow().setLayout(dp(420),WindowManager.LayoutParams.WRAP_CONTENT);
-        if(initial!=null) initial.requestFocus();
+        if(initial!=null) initial.requestFocusFromTouch();
     }
 
     private void openSite(String site) {

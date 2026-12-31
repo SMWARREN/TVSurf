@@ -5,11 +5,10 @@ import android.view.*;
 import android.widget.*;
 import android.webkit.WebView;
 import android.os.Build;
-import android.net.Uri;
+import android.app.Dialog;
 
-final class PageCover extends LinearLayout {
+final class PageCover extends FrameLayout {
     private final WebView web;
-    private final TextView label;
     private int generation;
     private String pending;
     private boolean checking;
@@ -18,27 +17,35 @@ final class PageCover extends LinearLayout {
     PageCover(FrameLayout root,WebView web){
         super(root.getContext());
         this.web=web;
-        Context c=getContext();
-        int unit=Math.round(8*getResources().getDisplayMetrics().density);
-        setBackgroundColor(0xff080f18);
         web.setBackgroundColor(0xff080f18);
-        setOrientation(VERTICAL);
-        setGravity(Gravity.CENTER);
-        ProgressBar busy=new ProgressBar(c);
-        busy.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(0xff56efcf));
-        addView(busy,new LayoutParams(unit*5,unit*5));
-        label=new TextView(c);
-        label.setTextColor(0xffd8e5f3);label.setTextSize(17);label.setSingleLine();
-        label.setPadding(0,unit*2,0,0);
-        addView(label);
+        style(this);
         setVisibility(GONE);
         root.addView(this,new FrameLayout.LayoutParams(-1,-1));
+    }
+    private static void style(FrameLayout parent){
+        Context c=parent.getContext();
+        int size=Math.round(40*c.getResources().getDisplayMetrics().density);
+        parent.setBackgroundColor(0xff080f18);
+        ProgressBar busy=new ProgressBar(c);
+        busy.setContentDescription("Loading");
+        busy.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(0xff56efcf));
+        parent.addView(busy,new FrameLayout.LayoutParams(size,size,Gravity.CENTER));
+    }
+    static void showLoading(Dialog dialog){
+        FrameLayout content=new FrameLayout(dialog.getContext());
+        style(content);
+        dialog.setContentView(content);
+        Window window=dialog.getWindow();
+        window.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0xff080f18));
+        window.addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
+        window.setWindowAnimations(0);
+        dialog.show();
+        window.setLayout(-1,-1);
     }
     void begin(String url){
         if(url==null || !url.startsWith("https://"))return;
         generation++;pending=url;checking=false;
         animate().cancel();setAlpha(1);setVisibility(VISIBLE);
-        label.setText(Uri.parse(url).getHost());
         removeCallbacks(timeout);postDelayed(timeout,10000);
     }
     void load(String url){begin(url);web.loadUrl(url);}
