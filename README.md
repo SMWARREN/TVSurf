@@ -4,7 +4,11 @@
 
 An independent, remote-controlled WebView client for the sites listed at [7movies.fyi](https://7movies.fyi/). This branch builds the standalone app. For the general-purpose browser, visit [TVSurf on main](https://github.com/SMWARREN/TVSurf/tree/main).
 
-**[Download 7Movies.apk](https://github.com/SMWARREN/TVSurf/releases/download/7movies-v1.5.1/7Movies.apk)** · [Release and checksum](https://github.com/SMWARREN/TVSurf/releases/tag/7movies-v1.5.1)
+**[Download 7Movies.apk](https://github.com/SMWARREN/TVSurf/releases/download/7movies-v1.6.0/7Movies.apk)** · [Release and checksum](https://github.com/SMWARREN/TVSurf/releases/tag/7movies-v1.6.0)
+
+**Short download link** · [smwarren.github.io/TVSurf/7/](https://smwarren.github.io/TVSurf/7/)
+
+Enter this address in a TV browser that supports downloads. Keep the capital letters in TVSurf. If the download does not start automatically, select the download button.
 
 ![Site chooser with domain names, website icons and the remember option](docs/chooser.png)
 
@@ -62,6 +66,14 @@ adb disconnect TV_SERIAL
 ```
 
 Disable debugging when finished. Keep the same signing key for upgrades. A local debug build and a GitHub release use different keys. Uninstalling an existing build erases its saved data.
+
+## Updates and search
+
+When 7Movies opens, it checks public GitHub releases for stable `7movies-v` tags. The check sends no saved sites, history or search terms. Choose **Later** to keep browsing or **Update** to download the APK. The first time, allow installs from 7Movies in the TV settings and press Back. Confirm **Install** in the system installer. You can disable install permission again afterward.
+
+Before installation the app compares the GitHub SHA-256 digest, package name, version and signing certificate. Only builds with the same signing key can update in place. If your TV blocks installs, use the manual steps above. Offline checks fail quietly.
+
+On supported live search pages, type to filter, press **Search** to finish typing, then press **Down** to browse results. Press **OK** to open the selected item. Standard search forms still submit normally.
 
 ## Verify a download
 

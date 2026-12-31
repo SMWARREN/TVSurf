@@ -130,6 +130,7 @@ public class MainActivity extends Activity {
     private String home() { return "https://" + host + "/"; }
 
     private void refreshSites(boolean startup) {
+        if(startup) loadingSites=true;
         final int request = ++generation;
         Dialog loading = new Dialog(this, android.R.style.Theme_Material_Dialog_NoActionBar);
         loading.setOnCancelListener(d -> { generation++; if(startup) finish(); });
@@ -148,6 +149,7 @@ public class MainActivity extends Activity {
                 String saved = prefs.getString("preferred","");
                 if (startup && sites.contains(saved)) openSite(saved);
                 else chooseSite(sites, startup, live == null, saved);
+                if(startup){loadingSites=false;if(started) updates.start();}
             });
         }).start();
     }
@@ -347,8 +349,12 @@ public class MainActivity extends Activity {
         }
     }
 
+    private boolean loadingSites, started;
+    private final Updates updates=new Updates(this);
+    @Override protected void onStart(){super.onStart();started=true;if(!loadingSites)updates.start();}
+    @Override protected void onStop(){started=false;updates.stop();super.onStop();}
     @Override protected void onPause() { recent.stop();web.onPause(); super.onPause(); }
-    @Override protected void onResume() { super.onResume(); web.onResume();recent.start(); }
+    @Override protected void onResume() { super.onResume(); updates.resume(); web.onResume();recent.start(); }
     @Override protected void onDestroy() {
         pointer.removeCallbacks(hide);
         closeVideo();

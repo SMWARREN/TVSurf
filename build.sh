@@ -23,7 +23,7 @@ unzip -p build/deps/webkit.aar classes.jar > build/deps/webkit.jar
 rm -rf build/classes build/test build/dex build/generated
 mkdir -p build/{classes,test,dex,generated}
 for script in assets/*.js; do node --check "$script"; done
-sources=(src/Directory.java src/SiteInfo.java)
+sources=(src/Release.java src/Directory.java src/SiteInfo.java)
 if [[ -f src/Site.java ]]; then sources+=(src/Site.java); fi
 javac --release 8 -cp 'build/deps/*' -d build/test "${sources[@]}" tests/*.java
 for test in tests/*.java; do
