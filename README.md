@@ -6,9 +6,7 @@ A browser for your TV remote. Save a site, press OK to open it, and use the arro
 
 **[Download TVSurf.apk](https://github.com/SMWARREN/TVSurf/releases/latest/download/TVSurf.apk)** · [TVSurf release notes](https://github.com/SMWARREN/TVSurf/releases/latest)
 
-**Short download link** · [smwarren.github.io/TVSurf/](https://smwarren.github.io/TVSurf/)
-
-Enter this address in a TV browser that supports downloads. Keep the capital letters in TVSurf. If the download does not start automatically, select the download button.
+**Downloader code** `9135372` · [Installation steps](#install-with-downloader) · [aftv.news/9135372](https://aftv.news/9135372)
 
 ![TVSurf home showing a selected favourite, site artwork, and remote actions](docs/main-doc.png)
 
@@ -27,6 +25,18 @@ Check the operating system under **Settings → About**. A TV brand can ship sev
 The manifest permits Android 5.1 and later. Older WebViews may fail to render modern sites. Controlled emulator tests covered fullscreen, seeking and resume. Streaming services may require their own app, DRM, subscriptions or specific codecs. TVSurf does not supply a catalogue.
 
 ## Get TVSurf onto your TV
+
+### Install with Downloader
+
+1. Install **Downloader by AFTVnews** from the Amazon Appstore on Fire TV or Google Play on Android TV or Google TV.
+2. Open **Downloader** and select **Home**. Enter **9135372** in the URL field and select **Go**.
+3. Wait for the redirect to the TVSurf download page. If the download doesn't start, select **Download TVSurf.apk**.
+4. If the TV blocks installation, allow **Downloader** to install apps, then return to Downloader and open **TVSurf.apk** from **Files**.
+   - **Fire OS** — Go to **Settings → My Fire TV → Developer Options → Install unknown apps → Downloader**. If Developer Options is hidden, go to **My Fire TV → About**, highlight your device name and press **OK** seven times.
+   - **Android TV or Google TV** — Look under **Settings → Apps → Special app access → Install unknown apps → Downloader**. Menu names vary by model.
+5. Confirm the installer shows **TVSurf**, then select **Install** and **Open**. Turn off Downloader's install permission afterward.
+
+If the code doesn't work, enter [smwarren.github.io/TVSurf/](https://smwarren.github.io/TVSurf/) directly in Downloader. Keep the capital letters in the address.
 
 ### Install with the TV's file manager
 
