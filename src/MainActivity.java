@@ -714,8 +714,11 @@ public class MainActivity extends Activity {
         }
     }
 
+    private final Updates updates=new Updates(this);
+    @Override protected void onStart(){super.onStart();updates.start();}
+    @Override protected void onStop(){updates.stop();super.onStop();}
     @Override protected void onPause() { recent.stop();web.onPause(); super.onPause(); }
-    @Override protected void onResume() { super.onResume(); web.onResume();recent.start(); }
+    @Override protected void onResume() { super.onResume(); updates.resume(); web.onResume();recent.start(); }
     @Override protected void onDestroy() {
         pointer.removeCallbacks(hide);
         closeVideo();

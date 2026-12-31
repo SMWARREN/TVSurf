@@ -6,6 +6,10 @@ A browser for your TV remote. Save a site, press OK to open it, and use the arro
 
 **[Download TVSurf.apk](https://github.com/SMWARREN/TVSurf/releases/latest/download/TVSurf.apk)** · [TVSurf release notes](https://github.com/SMWARREN/TVSurf/releases/latest)
 
+**Short download link** · [smwarren.github.io/TVSurf/](https://smwarren.github.io/TVSurf/)
+
+Enter this address in a TV browser that supports downloads. Keep the capital letters in TVSurf. If the download does not start automatically, select the download button.
+
 ![TVSurf home showing a selected favourite, site artwork, and remote actions](docs/main-doc.png)
 
 ## Will it work on my TV?
@@ -82,6 +86,14 @@ Disable debugging when finished. Keep the same signing key for upgrades. A local
 | Play/Pause, rewind, fast-forward | Control supported players and seek by 10 seconds |
 
 **Continue watching** stores up to 12 unfinished videos on this device. Open History to resume or clear them. Some players hide their position. Saved favourites, directory cache and playback history are local to this app. Opening the library can fetch metadata and images from saved sites and their image hosts. Websites may store their own cookies and local data.
+
+## Updates and search
+
+When TVSurf opens, it checks public GitHub releases for stable `tvsurf-v` tags. The check sends no saved sites, history or search terms. Choose **Later** to keep browsing or **Update** to download the APK. The first time, allow installs from TVSurf in the TV settings and press Back. Confirm **Install** in the system installer. You can disable install permission again afterward.
+
+Before installation the app compares the GitHub SHA-256 digest, package name, version and signing certificate. Only builds with the same signing key can update in place. If your TV blocks installs, use the manual steps above. Offline checks fail quietly.
+
+On supported live search pages, type to filter, press **Search** to finish typing, then press **Down** to browse results. Press **OK** to open the selected item. Standard search forms still submit normally.
 
 ## Verify a download
 

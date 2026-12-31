@@ -31,5 +31,30 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   await page.evaluate(()=>history.pushState({},'', '/different'));
   assert.equal(await page.evaluate(()=>window.tvReadPlayback()),null);
   console.log('Direct and embedded resume, progress and navigation passed');
+  await page.goto('https://example.org/search');
+  await page.setContent('<section class="search-page"><input type="search"><button>Clear</button><div class="search-results"><a href="#first">First</a><a href="#second">Second</a></div></section>');
+  await page.evaluate(load('navigation'));
+  await page.evaluate(()=>{
+    const input=document.querySelector('input');
+    input.oninput=()=>document.querySelector('a').textContent=input.value;
+    input.onkeydown=e=>{if(e.key==='Enter')document.querySelector('a').click()};
+  });
+  await page.keyboard.type('star');
+  assert.equal(await page.locator('a').first().textContent(),'star');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(()=>location.hash),'');
+  await page.keyboard.press('ArrowDown');
+  assert.equal(await page.evaluate(()=>document.activeElement.hash),'#first');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(()=>location.hash),'#second');
+  await page.evaluate(()=>{
+    document.body.innerHTML='<form role="search"><input type="search"></form>';
+    document.querySelector('form').onsubmit=e=>{e.preventDefault();window.submitted=true};
+  });
+  await page.fill('input','regular');
+  await page.keyboard.press('Enter');
+  assert(await page.evaluate(()=>window.submitted));
+  console.log('Live results, explicit selection and regular form submission passed');
  }finally{await b.close()}
 })()

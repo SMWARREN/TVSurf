@@ -17,7 +17,7 @@
   });
   window.addEventListener('keydown',e=>{
     const frame=document.querySelector('iframe[src^="https://embed.vidrift.net/"]');
-    if(!frame) return;
+    if(!frame || e.target.matches && e.target.matches('input,textarea,[contenteditable=true]')) return;
     if(e.keyCode===38) {showServers();frame.contentWindow.postMessage('tvsurf-servers',origin);}
     if((e.keyCode===13 || e.keyCode===23) && ready===frame.contentWindow){
       e.preventDefault();e.stopImmediatePropagation();
@@ -58,10 +58,59 @@
     return items.find(function(e){return e.matches('.primary-btn,[autofocus]')}) ||
       items.find(function(e){return e.matches('[aria-current="page"]')}) || items[0];
   }
+  // Live search already updates the page. Finish editing without activating a match.
+  var editing, pendingEnter = false;
+  function liveResults(input) {
+    if (!input || !input.matches('input') || !input.value.trim()) return;
+    var scope = input.closest('.search-page,[role="search"],[role="dialog"],.search-container');
+    var id = input.getAttribute('aria-controls') || input.getAttribute('aria-owns');
+    var results = id && document.getElementById(id);
+    if (!results && scope) results = scope.querySelector('.search-results,.search-grid,[role="listbox"],[data-search-results]');
+    if (!results || (!scope && !input.matches('[type="search"],[role="combobox"],[role="searchbox"]'))) return;
+    if (results.closest('[hidden],[aria-hidden="true"]') || !results.getClientRects().length) return;
+    return results;
+  }
+  function release(e) {
+    if (pendingEnter && (e.key === 'Enter' || e.keyCode === 13 || e.keyCode === 23)) {
+      pendingEnter = false;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  }
+  window.addEventListener('keyup', release, true);
   function key(e) {
     var k = e.keyCode;
-    if (k < 37 || k > 40 || e.altKey || e.ctrlKey) return;
     var active = document.activeElement;
+    var enter = e.key === 'Enter' || k === 13 || k === 23;
+    if (e.isComposing || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (!e.repeat) pendingEnter = false;
+    if (enter && e.repeat && pendingEnter) {
+      e.preventDefault(); e.stopImmediatePropagation(); return;
+    }
+    var field = active === document.body && editing ? editing : active;
+    var results = (enter || k === 40) && liveResults(field);
+    if (enter && results && active === field) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      pendingEnter = true;
+      editing = field;
+      select(field);
+      // Persistent grids survive blur. Combobox popups usually close on blur.
+      if (!results.matches('[role="listbox"]')) field.blur();
+      return;
+    }
+    if (k < 37 || k > 40) return;
+    if (k === 40 && results) {
+      var firstMatch = Array.from(results.querySelectorAll('a[href],button,[role="option"],[tabindex="0"]'))
+        .find(function(el){return !el.disabled && !el.closest('[hidden],[aria-hidden="true"],[inert]') && el.getClientRects().length;});
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (firstMatch && results.getAttribute('aria-busy') !== 'true') {
+        editing = null;
+        select(firstMatch);
+      }
+      return;
+    }
+    editing = null;
     if (active && active.matches('input,textarea,select,[contenteditable=true]') && (k === 37 || k === 39)) return;
     var items = choices();
     if (!items.length) return;
@@ -91,6 +140,7 @@
   window.addEventListener('keydown', key, true);
   window.tvNavOff = function() {
     window.removeEventListener('keydown', key, true);
+    window.removeEventListener('keyup', release, true);
     if (current) current.removeAttribute('data-tv-selected');
     window.removeEventListener('click',sameWindow,true);
     style.remove();
