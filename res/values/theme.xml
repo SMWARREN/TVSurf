@@ -1,0 +1,8 @@
+<resources>
+    <style name="BrowserTheme" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">#080f18</item>
+        <item name="android:colorBackground">#080f18</item>
+        <item name="android:navigationBarColor">#080f18</item>
+        <item name="android:colorAccent">#56efcf</item>
+    </style>
+</resources>
