@@ -6,9 +6,7 @@ An independent, remote-controlled WebView client for the sites listed at [7movie
 
 **[Download 7Movies.apk](https://github.com/SMWARREN/TVSurf/releases/download/7movies-v1.6.0/7Movies.apk)** · [Release and checksum](https://github.com/SMWARREN/TVSurf/releases/tag/7movies-v1.6.0)
 
-**Short download link** · [smwarren.github.io/TVSurf/7/](https://smwarren.github.io/TVSurf/7/)
-
-Enter this address in a TV browser that supports downloads. Keep the capital letters in TVSurf. If the download does not start automatically, select the download button.
+**Downloader code** `4821912` · [Installation steps](#install-with-downloader) · [aftv.news/4821912](https://aftv.news/4821912)
 
 ![Site chooser with domain names, website icons and the remember option](docs/chooser.png)
 
@@ -28,6 +26,18 @@ Designed for Android TV, Google TV and Android-based Fire OS devices with WebVie
 This is an unofficial client. Website branding, including the [launcher artwork](https://7movies.la/7-icon.png?v=2), belongs to its respective owners. The app does not host or bundle films. Only play content you are authorized to access.
 
 ## Get 7Movies onto your TV
+
+### Install with Downloader
+
+1. Install **Downloader by AFTVnews** from the Amazon Appstore on Fire TV or Google Play on Android TV or Google TV.
+2. Open **Downloader** and select **Home**. Enter **4821912** in the URL field and select **Go**.
+3. Wait for the redirect to the 7Movies download page. If the download doesn't start, select **Download 7Movies.apk**.
+4. If the TV blocks installation, allow **Downloader** to install apps, then return to Downloader and open **7Movies.apk** from **Files**.
+   - **Fire OS** — Go to **Settings → My Fire TV → Developer Options → Install unknown apps → Downloader**. If Developer Options is hidden, go to **My Fire TV → About**, highlight your device name and press **OK** seven times.
+   - **Android TV or Google TV** — Look under **Settings → Apps → Special app access → Install unknown apps → Downloader**. Menu names vary by model.
+5. Confirm the installer shows **7Movies**, then select **Install** and **Open**. Turn off Downloader's install permission afterward.
+
+If the code doesn't work, enter [smwarren.github.io/TVSurf/7/](https://smwarren.github.io/TVSurf/7/) directly in Downloader. Keep the capital letters in the address.
 
 ### Install with the TV's file manager
 
