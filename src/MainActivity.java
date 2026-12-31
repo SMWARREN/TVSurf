@@ -512,9 +512,7 @@ public class MainActivity extends Activity {
     private void servers(Site site,boolean explicit){
         if(site.source.isEmpty()){select(site,explicit,false);return;}
         Dialog loading=new Dialog(this,android.R.style.Theme_Material_Dialog_NoActionBar);
-        TextView status=text("Checking "+Uri.parse(site.source).getHost()+"…",18,Color.WHITE);
-        status.setPadding(dp(26),dp(20),dp(26),dp(20));
-        loading.setContentView(status);loading.show();
+        PageCover.showLoading(loading);
         new Thread(()->{
             List<String> result=null;
             try{result=Directory.fetch(site.source);}catch(Exception | LinkageError ignored){}
