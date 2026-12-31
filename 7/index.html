@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Download 7Movies</title>
+<style>
+body{color:#f5faff;background:#081420;font:clamp(16px,2vw,25px)/1.5 system-ui;margin:0;display:grid;place-items:center;min-height:100vh}
+main{max-width:30em;padding:2rem}h1{letter-spacing:-.04em;margin:0}p{color:#c3d0dd}a{color:#65e8cf}
+#apk{display:inline-block;border-radius:2em;padding:.7em 1.4em;background:#63edd0;color:#06272a;font-weight:bold;text-decoration:none}a:focus{outline:4px solid white;outline-offset:5px}
+</style>
+<main>
+<h1>7Movies for TV</h1>
+<p>For Fire OS, Android TV and Google TV. If the download doesn't start, select the button below.</p>
+<a id="apk" href="https://github.com/SMWARREN/TVSurf/releases/download/7movies-v1.5.2/7Movies.apk">Download 7Movies.apk</a>
+<p><a href="https://github.com/SMWARREN/TVSurf/tree/7movies#readme">Installation guide and source code</a></p>
+</main>
+<script>
+const button=document.getElementById('apk');
+let manual=false;
+button.onclick=()=>{manual=true};
+async function download(){
+  try{
+    const response=await fetch('https://api.github.com/repos/SMWARREN/TVSurf/releases?per_page=100');
+    const releases=await response.json();
+    const match=releases.find(r=>!r.prerelease && !r.draft && /^7movies-v\d+\.\d+(\.\d+)?$/.test(r.tag_name)
+      && r.assets.some(a=>a.name==='7Movies.apk'));
+    if(match) button.href='https://github.com/SMWARREN/TVSurf/releases/download/'+match.tag_name+'/7Movies.apk';
+  }catch(error){ /* Keep the last verified download available offline from the API. */ }
+  if(!manual) location.replace(button.href);
+}
+download();
+</script></html>
