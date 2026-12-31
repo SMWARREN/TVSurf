@@ -1,0 +1,90 @@
+name: Android
+on:
+  push:
+    branches: [7movies]
+    tags: ['7movies-v*']
+  pull_request:
+    branches: [7movies]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install SDK packages
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"'
+      - name: Test Java, check JavaScript and package APK
+        run: ./build.sh --unsigned
+      - name: Test playback with local browser fixtures
+        run: |
+          npm install --ignore-scripts --no-fund --no-audit --no-save playwright@1.56.1
+          npx playwright install chromium --only-shell
+          node tests/playback.js
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: unsigned-7Movies
+          path: build/unsigned.apk
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/7movies-v') && github.repository == 'SMWARREN/TVSurf'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate release branch and version
+        run: |
+          git merge-base --is-ancestor HEAD origin/7movies
+          version=$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' AndroidManifest.xml)
+          test "$GITHUB_REF_NAME" = "7movies-v$version"
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: unsigned-7Movies
+          path: package
+      - name: Install signing tools
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0"'
+      - name: Sign and verify APK
+        env:
+          KEYSTORE: ${{ secrets.SEVENMOVIES_KEYSTORE }}
+          KEY_PASSWORD: ${{ secrets.SEVENMOVIES_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key="$RUNNER_TEMP/signing.p12"
+          trap 'rm -f "$key"' EXIT
+          printf '%s' "$KEYSTORE" | base64 --decode > "$key"
+          signer="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          "$signer" sign --ks "$key" --ks-pass env:KEY_PASSWORD --out 7Movies.apk package/unsigned.apk
+          "$signer" verify --verbose --print-certs 7Movies.apk
+          sha256sum 7Movies.apk > 7Movies.apk.sha256
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: 7Movies.apk
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" 7Movies.apk 7Movies.apk.sha256 --verify-tag --latest=false \
+            --title "7Movies ${GITHUB_REF_NAME#7movies-v}" \
+            --notes "Download 7Movies.apk. [Install and verify](https://github.com/SMWARREN/TVSurf/blob/$GITHUB_SHA/README.md) · [Build log](https://github.com/SMWARREN/TVSurf/actions/runs/$GITHUB_RUN_ID)"
