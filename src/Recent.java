@@ -67,7 +67,7 @@ final class Recent {
     private String time(int n){return String.format(Locale.US,"%d:%02d",n/60,n%60);}
     private String label(JSONObject o){
         Uri uri=Uri.parse(o.optString("url"));
-        String title=o.optString("title").replaceFirst("(?i)^Watch +","").replaceFirst(" — (7Movies|7Shows)$","");
+        String title=o.optString("title").replaceFirst("(?i)^Watch +","");
         String ep=uri.getQueryParameter("episode"), season=uri.getQueryParameter("season");
         if(ep!=null) title+="  ·  S"+(season==null?"1":season)+" E"+ep;
         return (title.isEmpty()?uri.getHost():title)+"\n"+uri.getHost()+"    "+time(o.optInt("at"))+" / "+time(o.optInt("total"));

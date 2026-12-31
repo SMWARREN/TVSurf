@@ -8,7 +8,7 @@
     if(v.muted && document.getElementById('muteBtn')) document.getElementById('muteBtn').click();
     v.muted = false;
     if (!v.volume) v.volume = 1;
-    console.info('SevenTV playing muted='+v.muted+' volume='+v.volume);
+    console.info('TVSurf playing muted='+v.muted+' volume='+v.volume);
   }
   document.addEventListener('emptied', e => seen.delete(e.target), true);
   document.addEventListener('playing', e => {
@@ -19,7 +19,7 @@
   function hideServers(hide) {
     if(lastHide===hide) return;
     lastHide=hide;
-    parent.postMessage(hide?'seven-hide':'seven-show',site);
+    parent.postMessage(hide?'tvsurf-hide':'tvsurf-show',site);
   }
   let revealUntil = 0;
   function reveal(){
@@ -27,7 +27,7 @@
     hideServers(false);
   }
   function notify(visible){
-    parent.postMessage(visible?'seven-ready':'seven-gone',site);
+    parent.postMessage(visible?'tvsurf-ready':'tvsurf-gone',site);
   }
   function update(){
     const video = document.getElementById('video');
@@ -45,7 +45,7 @@
     skip=next;
     if(skip) {
       skip.style.setProperty('outline','4px solid #55e3bc','important');
-      console.info('SevenTV skip ready');
+      console.info('TVSurf skip ready');
       timer=setTimeout(()=>{
         dismissed=skip;
         dismissed.style.setProperty('visibility','hidden','important');
@@ -74,9 +74,9 @@
       const v=document.querySelector('video#video'), at=e.data.at;
       if(v && v.currentTime<5 && Number.isFinite(at) && at>0 && at<v.duration-3) v.currentTime=at;
     }
-    if(e.data==='seven-servers') reveal();
-    if(e.data==='seven-skip') {update();if(skip) skip.click();else if(dismissed && dismissed.isConnected) dismissed.click();}
-    if(e.data==='seven-sound') document.querySelectorAll('video#video').forEach(v=>{seen.delete(v);sound(v)});
+    if(e.data==='tvsurf-servers') reveal();
+    if(e.data==='tvsurf-skip') {update();if(skip) skip.click();else if(dismissed && dismissed.isConnected) dismissed.click();}
+    if(e.data==='tvsurf-sound') document.querySelectorAll('video#video').forEach(v=>{seen.delete(v);sound(v)});
   });
-  console.info('SevenTV player ready');
+  console.info('TVSurf player ready');
 })();

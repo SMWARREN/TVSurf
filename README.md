@@ -4,7 +4,7 @@
 
 A browser for your TV remote. Save a site, press OK to open it, and use the arrow keys to move between links. TVSurf starts empty. The sites in the screenshots are examples.
 
-**[Download TVSurf.apk](https://github.com/SMWARREN/TVSurf/releases/latest/download/TVSurf.apk)** · [Releases](https://github.com/SMWARREN/TVSurf/releases) · [Separate 7Movies app](https://github.com/SMWARREN/TVSurf/tree/7movies)
+**[Download TVSurf.apk](https://github.com/SMWARREN/TVSurf/releases/latest/download/TVSurf.apk)** · [TVSurf release notes](https://github.com/SMWARREN/TVSurf/releases/latest)
 
 ![TVSurf home showing a selected favourite, site artwork, and remote actions](docs/main-doc.png)
 
@@ -16,7 +16,7 @@ Check the operating system under **Settings → About**. A TV brand can ship sev
 | --- | --- |
 | Android TV 14 | 1080p emulator. Launcher, remote navigation, website loading and server selection. |
 | Google TV 12 | 720p emulator. Launcher, remote navigation, website loading and server selection. |
-| Amazon Fire TV with Fire OS | An earlier version installed and opened on a physical AFTHA004 TV. The latest release still needs hardware testing. |
+| Amazon Fire TV with Fire OS | TVSurf 1.2.1 installed and opened on a physical AFTHA004 TV. |
 | Other Android TV boxes and sticks | Expected to work if the device accepts APKs and has a current Android System WebView. Untested. |
 | Vega OS, Samsung Tizen, LG webOS, Roku OS and Apple tvOS | These systems cannot install this Android APK directly. Use a compatible HDMI streaming device. |
 

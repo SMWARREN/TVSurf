@@ -51,9 +51,9 @@ public class MainActivity extends Activity {
             if (androidx.webkit.WebViewFeature.isFeatureSupported("DOCUMENT_START_SCRIPT")) {
                 androidx.webkit.WebViewCompat.addDocumentStartJavaScript(web, script("player.js")+"\n"+remote,
                     java.util.Collections.singleton("https://embed.vidrift.net"));
-                android.util.Log.i("SevenTV", "Player controls enabled");
+                android.util.Log.i("TVSurf", "Player controls enabled");
             }
-        } catch (Exception | LinkageError ex) { android.util.Log.w("SevenTV","Player controls unavailable",ex); }
+        } catch (Exception | LinkageError ex) { android.util.Log.w("TVSurf","Player controls unavailable",ex); }
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
         settings.setSupportMultipleWindows(true);
@@ -89,7 +89,7 @@ public class MainActivity extends Activity {
         });
         web.setWebChromeClient(new WebChromeClient() {
             @Override public boolean onConsoleMessage(ConsoleMessage msg) {
-                if (msg.message().startsWith("SevenTV ")) android.util.Log.i("SevenTV", msg.message());
+                if (msg.message().startsWith("TVSurf ")) android.util.Log.i("TVSurf", msg.message());
                 return true;
             }
             @Override public void onShowCustomView(View view, CustomViewCallback cb) {
@@ -652,7 +652,7 @@ public class MainActivity extends Activity {
             }
             if(i==4){closeVideo();web.reload();}
             if(i==5 || i==6){
-                String cmd=i==5?"seven-skip":"seven-sound";
+                String cmd=i==5?"tvsurf-skip":"tvsurf-sound";
                 web.evaluateJavascript("document.querySelectorAll('iframe').forEach(f=>f.contentWindow.postMessage('"+cmd+"','https://embed.vidrift.net'))",null);
                 if(i==5)web.evaluateJavascript("Array.from(document.querySelectorAll('button,[role=button]')).find(b=>/^skip (intro|recap)$/i.test(b.innerText.trim()) && b.offsetWidth>0)?.click()",null);
                 if(i==6)web.evaluateJavascript("document.querySelectorAll('video').forEach(v=>{v.muted=false;if(!v.volume)v.volume=1})",null);

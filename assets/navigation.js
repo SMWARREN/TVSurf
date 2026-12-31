@@ -1,27 +1,27 @@
 (function(){
-  if(window.sevenControls) return;
-  window.sevenControls=true;
+  if(window.tvsurfControls) return;
+  window.tvsurfControls=true;
   const origin='https://embed.vidrift.net';
   let ready=null;
   const bar=document.createElement('style');
-  bar.textContent='html.seven-playing .unified-server-control,html.seven-playing .server-switch,html.seven-playing .flat-server{visibility:hidden!important;pointer-events:none!important}';
+  bar.textContent='html.tvsurf-playing .unified-server-control,html.tvsurf-playing .server-switch,html.tvsurf-playing .flat-server{visibility:hidden!important;pointer-events:none!important}';
   document.head.appendChild(bar);
-  function showServers(){document.documentElement.classList.remove('seven-playing')}
+  function showServers(){document.documentElement.classList.remove('tvsurf-playing')}
   window.addEventListener('pagehide',showServers);
   window.addEventListener('message',e=>{
     if(e.origin!==origin) return;
-    if(e.data==='seven-hide') document.documentElement.classList.add('seven-playing');
-    if(e.data==='seven-show') showServers();
-    if(e.data==='seven-ready') ready=e.source;
-    if(e.data==='seven-gone') ready=null;
+    if(e.data==='tvsurf-hide') document.documentElement.classList.add('tvsurf-playing');
+    if(e.data==='tvsurf-show') showServers();
+    if(e.data==='tvsurf-ready') ready=e.source;
+    if(e.data==='tvsurf-gone') ready=null;
   });
   window.addEventListener('keydown',e=>{
     const frame=document.querySelector('iframe[src^="https://embed.vidrift.net/"]');
     if(!frame) return;
-    if(e.keyCode===38) {showServers();frame.contentWindow.postMessage('seven-servers',origin);}
+    if(e.keyCode===38) {showServers();frame.contentWindow.postMessage('tvsurf-servers',origin);}
     if((e.keyCode===13 || e.keyCode===23) && ready===frame.contentWindow){
       e.preventDefault();e.stopImmediatePropagation();
-      if(!e.repeat) ready.postMessage('seven-skip',origin);
+      if(!e.repeat) ready.postMessage('tvsurf-skip',origin);
     }
   },true);
 })();
